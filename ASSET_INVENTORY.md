@@ -6,6 +6,7 @@ All static assets collected directly from `https://rrcnefr.org/assets/images/` a
 |---|---|---|---|---|---|
 | `emblem.png` | `https://rrcnefr.org/assets/images/emblem.png` | `public/assets/images/emblem.png` | 29,687 | Header State Emblem of India (`40×68`) | Collected |
 | `favicon.png` | `https://rrcnefr.org/assets/images/favicon.png` | `public/assets/images/favicon.png` | 8,076 | Site favicon & Apple touch icon (`180×180`) | Collected |
+| `favicon.ico` | Derived from `rrcnefr.org/assets/images/favicon.png` | `app/favicon.ico` | 6,195 | Multi-size ICO (`16×16`–`64×64`) replacing Next.js starter icon | Collected |
 | `indian-railways-logo.png` | `https://rrcnefr.org/assets/images/indian-railways-logo.png` | `public/assets/images/indian-railways-logo.png` | 43,164 | Header Indian Railways emblem (`64×64`) | Collected |
 | `hero-northeast.svg` | `https://rrcnefr.org/assets/images/hero-northeast.svg` | `public/assets/images/hero-northeast.svg` | 3,853 | Home Hero Slide 1 artwork | Collected |
 | `hero-helpline.svg` | `https://rrcnefr.org/assets/images/hero-helpline.svg` | `public/assets/images/hero-helpline.svg` | 1,695 | Home Hero Slide 2 artwork | Collected |
