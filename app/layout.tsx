@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import "./globals.css";
 import { IconSprite } from "@/components/IconSprite";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -77,8 +78,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main">
           Skip to main content
         </a>
-        <SiteHeader />
-        <MainNavigation />
+        <Suspense fallback={null}>
+          <SiteHeader />
+          <MainNavigation />
+        </Suspense>
         <main id="main" tabIndex={-1}>
           {children}
         </main>

@@ -102,7 +102,7 @@ export function MainNavigation() {
                     href={item.href!}
                     aria-current={
                       isActive &&
-                      (item.id === "home" || pathname === "/ministry/results.html")
+                        (item.id === "home" || pathname === "/ministry/results.html")
                         ? "page"
                         : undefined
                     }

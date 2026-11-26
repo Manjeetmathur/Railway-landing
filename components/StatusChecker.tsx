@@ -15,9 +15,16 @@ interface StatusResultRecord {
   updated_date?: string;
 }
 
+export interface NoticeOption {
+  slug: string;
+  card_title: string;
+}
+
 interface StatusCheckerProps {
   listId: string;
   captionTitle: string;
+  notices?: NoticeOption[];
+  showBackLink?: boolean;
 }
 
 function isValidDate(value: string): boolean {
@@ -51,7 +58,25 @@ function displayVal(val: string | undefined): string {
     : "-";
 }
 
-export function StatusChecker({ listId, captionTitle }: StatusCheckerProps) {
+function isPositiveStatus(status?: string): boolean {
+  const s = (status || "").toLowerCase();
+  return (
+    s.includes("shortlisted") ||
+    s.includes("selected") ||
+    s.includes("qualified") ||
+    s.includes("empanelled") ||
+    s.includes("passed") ||
+    s.includes("provisional")
+  );
+}
+
+export function StatusChecker({
+  listId,
+  captionTitle,
+  notices,
+  showBackLink = true,
+}: StatusCheckerProps) {
+  const [selectedNotice, setSelectedNotice] = useState(listId);
   const [roll, setRoll] = useState("");
   const [dob, setDob] = useState("");
   const [searchBy, setSearchBy] = useState("roll");
@@ -70,6 +95,7 @@ export function StatusChecker({ listId, captionTitle }: StatusCheckerProps) {
     setRoll("");
     setDob("");
     setSearchBy("roll");
+    setSelectedNotice(listId);
     setMsg(null);
     setRecord(null);
     rollRef.current?.focus();
@@ -91,15 +117,9 @@ export function StatusChecker({ listId, captionTitle }: StatusCheckerProps) {
       return;
     }
 
-    if (!dobVal) {
-      setMsg({ text: "Please enter your Date of Birth.", type: "error" });
-      dobRef.current?.focus();
-      return;
-    }
-
-    if (!isValidDate(dobVal)) {
+    if (dobVal && !isValidDate(dobVal)) {
       setMsg({
-        text: "Please enter a valid Date of Birth as DD/MM/YYYY.",
+        text: "Please enter a valid Date of Birth as DD/MM/YYYY (or leave blank to search by Roll No. only).",
         type: "error",
       });
       dobRef.current?.focus();
@@ -111,9 +131,11 @@ export function StatusChecker({ listId, captionTitle }: StatusCheckerProps) {
 
     try {
       const formData = new FormData();
-      formData.append("list", listId);
+      formData.append("list", selectedNotice);
       formData.append("roll", rollVal);
-      formData.append("dob", dobVal);
+      if (dobVal) {
+        formData.append("dob", dobVal);
+      }
 
       const response = await fetch("/api/status.php", {
         method: "POST",
@@ -190,6 +212,9 @@ export function StatusChecker({ listId, captionTitle }: StatusCheckerProps) {
     };
   };
 
+  const activeCaption =
+    notices?.find((n) => n.slug === selectedNotice)?.card_title || captionTitle;
+
   return (
     <div className="status-wrap">
       <h2 className="status-lead">Find Your Status</h2>
@@ -197,11 +222,29 @@ export function StatusChecker({ listId, captionTitle }: StatusCheckerProps) {
       <form
         className="status-form"
         data-status-form
-        data-list={listId}
+        data-list={selectedNotice}
         data-api="../api/status.php"
         noValidate
         onSubmit={handleSubmit}
       >
+        {notices && notices.length > 0 && (
+          <div className="field" style={{ marginBottom: "14px" }}>
+            <label htmlFor="notice-select">Notification</label>
+            <select
+              id="notice-select"
+              value={selectedNotice}
+              onChange={(e) => setSelectedNotice(e.target.value)}
+            >
+              <option value="all">All Published Notifications</option>
+              {notices.map((n) => (
+                <option key={n.slug} value={n.slug}>
+                  {n.card_title}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
         <div className="status-fields">
           <div className="field">
             <label htmlFor="search-by">Search By</label>
@@ -230,7 +273,7 @@ export function StatusChecker({ listId, captionTitle }: StatusCheckerProps) {
             />
           </div>
           <div className="field">
-            <label htmlFor="dob">Date of Birth</label>
+            <label htmlFor="dob">Date of Birth (Optional)</label>
             <input
               ref={dobRef}
               id="dob"
@@ -240,7 +283,6 @@ export function StatusChecker({ listId, captionTitle }: StatusCheckerProps) {
               autoComplete="off"
               placeholder="DD/MM/YYYY"
               maxLength={10}
-              required
               value={dob}
               onChange={(e) => setDob(formatDobInput(e.target.value))}
             />
@@ -280,7 +322,7 @@ export function StatusChecker({ listId, captionTitle }: StatusCheckerProps) {
         hidden={!record}
       >
         <table ref={tableRef} className="data-table result-table">
-          <caption>{captionTitle}</caption>
+          <caption>Result – {activeCaption}</caption>
           <tbody>
             <tr>
               <th scope="row">Roll No.</th>
@@ -312,7 +354,14 @@ export function StatusChecker({ listId, captionTitle }: StatusCheckerProps) {
             </tr>
             <tr>
               <th scope="row">Status</th>
-              <td className="status-value-danger" data-field="status">
+              <td
+                className={
+                  isPositiveStatus(record?.status)
+                    ? "status-value-success"
+                    : "status-value-danger"
+                }
+                data-field="status"
+              >
                 {displayVal(record?.status)}
               </td>
             </tr>
@@ -342,9 +391,11 @@ export function StatusChecker({ listId, captionTitle }: StatusCheckerProps) {
         </div>
       </div>
 
-      <p className="muted">
-        <Link href="/ministry/results.html">&larr; Back to Results</Link>
-      </p>
+      {showBackLink && (
+        <p className="muted">
+          <Link href="/ministry/results.html">&larr; Back to Results</Link>
+        </p>
+      )}
     </div>
   );
 }
