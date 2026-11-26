@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1847"/><stop offset=".6" stop-color="#21347d"/><stop offset="1" stop-color="#3e3a9a"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#ffffff" opacity=".09"/></pattern>
+  </defs>
+  <rect width="1600" height="560" fill="url(#g)"/>
+  <rect x="760" width="840" height="560" fill="url(#dots)"/>
+  <rect x="1000" y="150" width="230" height="290" rx="14" fill="#ffffff" opacity=".16" transform="rotate(-8 1115 295)"/>
+  <rect x="1040" y="132" width="230" height="292" rx="14" fill="#f4f6fd"/>
+  <g fill="#c9d3f0">
+    <rect x="1070" y="172" width="140" height="14" rx="7"/><rect x="1070" y="206" width="170" height="10" rx="5"/>
+    <rect x="1070" y="230" width="150" height="10" rx="5"/><rect x="1070" y="254" width="165" height="10" rx="5"/>
+    <rect x="1070" y="278" width="120" height="10" rx="5"/><rect x="1070" y="302" width="158" height="10" rx="5"/>
+  </g>
+  <path d="M1300 238l92 34v72c0 58-39 100-92 114-53-14-92-56-92-114v-72z" fill="#f5b301"/>
+  <path d="M1256 352l31 31 58-62" fill="none" stroke="#14215a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1046" cy="430" r="46" fill="#e5484d"/>
+  <path d="M1046 404v32" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="1046" cy="454" r="6" fill="#ffffff"/>
+</svg>

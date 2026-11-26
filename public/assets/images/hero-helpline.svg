@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3c0b1a"/><stop offset=".55" stop-color="#93202f"/><stop offset="1" stop-color="#e0621d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="560" fill="url(#g)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2" opacity=".13">
+    <circle cx="1230" cy="280" r="150"/><circle cx="1230" cy="280" r="215"/><circle cx="1230" cy="280" r="280"/><circle cx="1230" cy="280" r="345"/>
+  </g>
+  <circle cx="1230" cy="280" r="150" fill="#ffffff" opacity=".1"/>
+  <g transform="translate(1194 140) scale(3)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>
+  </g>
+  <text x="1230" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="120" fill="#ffffff">139</text>
+  <g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+    <g transform="translate(930 110) scale(2)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></g>
+    <g transform="translate(1470 120) scale(2)"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g>
+    <g transform="translate(1480 400) scale(2)"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6"/></g>
+    <g transform="translate(940 420) scale(2)"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l2-4M16 20l-2-4"/></g>
+  </g>
+</svg>

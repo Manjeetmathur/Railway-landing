@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageBanner } from "@/components/PageBanner";
+import { PageMeta } from "@/components/PageMeta";
+
+export const metadata: Metadata = {
+  title: "Vendor Information",
+  description: "Information for vendors and contractors - e-procurement on IREPS and GeM, tenders and tender-related documents.",
+};
+
+export default function VendorInformationPage() {
+  return (
+    <>
+      <PageBanner
+        title="Vendor Information"
+        breadcrumbs={[{ label: "Home", href: "/index-2.html" }, { label: "Connect", href: "/connect/directory.html" }, { label: "Vendor Information" }]}
+        subnavGroup="connect"
+        currentPath="/connect/vendor-information.html"
+      />
+      <div className="container page-body">
+        <p className="lead prose">Northeast Frontier Railway buys works, goods and services through open electronic tendering. Vendors and contractors register and bid online; a valid digital signature certificate is needed to take part in e-tenders.</p>
+        <ul className="card-grid"><li className="doc-card" data-filter-item=""><span aria-hidden="true" className="doc-card-ico"><svg className="ico"><use href="#i-globe" /></svg></span><div className="doc-card-body"><h3 className="doc-card-title">IREPS - Indian Railways E-Procurement System</h3><p className="doc-card-desc">Register, view and bid for works, supply, service and auction tenders</p></div><div className="doc-card-actions"><a className="btn-view" href="https://www.ireps.gov.in/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" className="ico ico-sm"><use href="#i-eye" /></svg>Open<span className="sr-only">: IREPS - Indian Railways E-Procurement System</span><span className="sr-only newtab"> (opens in a new tab)</span></a><a aria-hidden="true" className="btn-go" href="https://www.ireps.gov.in/" rel="noopener noreferrer" tabIndex={-1} target="_blank"><svg className="ico ico-sm"><use href="#i-arrow-right" /></svg><span className="sr-only newtab"> (opens in a new tab)</span></a></div></li><li className="doc-card" data-filter-item=""><span aria-hidden="true" className="doc-card-ico"><svg className="ico"><use href="#i-globe" /></svg></span><div className="doc-card-body"><h3 className="doc-card-title">GeM - Government e-Marketplace</h3><p className="doc-card-desc">Sell common-use goods and services to government buyers</p></div><div className="doc-card-actions"><a className="btn-view" href="https://gem.gov.in/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" className="ico ico-sm"><use href="#i-eye" /></svg>Open<span className="sr-only">: GeM - Government e-Marketplace</span><span className="sr-only newtab"> (opens in a new tab)</span></a><a aria-hidden="true" className="btn-go" href="https://gem.gov.in/" rel="noopener noreferrer" tabIndex={-1} target="_blank"><svg className="ico ico-sm"><use href="#i-arrow-right" /></svg><span className="sr-only newtab"> (opens in a new tab)</span></a></div></li><li className="doc-card" data-filter-item=""><span aria-hidden="true" className="doc-card-ico"><svg className="ico"><use href="#i-clipboard" /></svg></span><div className="doc-card-body"><h3 className="doc-card-title">Tenders</h3><p className="doc-card-desc">Recent tender notices of NFR</p></div><div className="doc-card-actions"><Link className="btn-view" href="/offerings/tenders.html"><svg aria-hidden="true" className="ico ico-sm"><use href="#i-eye" /></svg>Open<span className="sr-only">: Tenders</span></Link><Link aria-hidden="true" className="btn-go" href="/offerings/tenders.html" tabIndex={-1}><svg className="ico ico-sm"><use href="#i-arrow-right" /></svg></Link></div></li><li className="doc-card" data-filter-item=""><span aria-hidden="true" className="doc-card-ico"><svg className="ico"><use href="#i-doc" /></svg></span><div className="doc-card-body"><h3 className="doc-card-title">Tenders Related</h3><p className="doc-card-desc">Expressions of interest, store supply tenders and consultants</p></div><div className="doc-card-actions"><Link className="btn-view" href="/offerings/tenders-related.html"><svg aria-hidden="true" className="ico ico-sm"><use href="#i-eye" /></svg>Open<span className="sr-only">: Tenders Related</span></Link><Link aria-hidden="true" className="btn-go" href="/offerings/tenders-related.html" tabIndex={-1}><svg className="ico ico-sm"><use href="#i-arrow-right" /></svg></Link></div></li><li className="doc-card" data-filter-item=""><span aria-hidden="true" className="doc-card-ico"><svg className="ico"><use href="#i-package" /></svg></span><div className="doc-card-body"><h3 className="doc-card-title">Store Department</h3><p className="doc-card-desc">Procurement and supply of materials</p></div><div className="doc-card-actions"><a className="btn-view" href="https://nfr.indianrailways.gov.in/ministry/our-department/preview/96" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" className="ico ico-sm"><use href="#i-eye" /></svg>View<span className="sr-only">: Store Department</span><span className="sr-only newtab"> (opens in a new tab)</span></a><a aria-hidden="true" className="btn-go" href="https://nfr.indianrailways.gov.in/ministry/our-department/preview/96" rel="noopener noreferrer" tabIndex={-1} target="_blank"><svg className="ico ico-sm"><use href="#i-arrow-right" /></svg><span className="sr-only newtab"> (opens in a new tab)</span></a></div></li></ul>
+        <PageMeta />
+      </div>
+    </>
+  );
+}
