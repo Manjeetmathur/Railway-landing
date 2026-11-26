@@ -139,8 +139,8 @@ function AdminDashboardInner() {
   const [rCategory, setRCategory] = useState("UR");
   const [rDob, setRDob] = useState("");
   const [rPost, setRPost] = useState("");
-  const [rDivision, setRDivision] = useState("Lumding");
-  const [rStatus, setRStatus] = useState("Shortlisted for Document Verification");
+  const [rDivision, setRDivision] = useState("");
+  const [rStatus, setRStatus] = useState("");
   const [rUpdatedDate, setRUpdatedDate] = useState("");
   const [savingResult, setSavingResult] = useState(false);
 
@@ -248,8 +248,8 @@ function AdminDashboardInner() {
     setRCategory("UR");
     setRDob("");
     setRPost("");
-    setRDivision("Lumding");
-    setRStatus("Shortlisted for Document Verification");
+    setRDivision("");
+    setRStatus("");
     setRUpdatedDate(todayDdMmYyyy());
   };
 
@@ -489,28 +489,23 @@ function AdminDashboardInner() {
               </button>
             </div>
 
-            {/* Shared datalist for notice slug combobox — always rendered */}
-            <datalist id="notice-datalist">
-              {notices.map((n) => (
-                <option key={n.slug} value={n.slug}>
-                  {n.card_title}
-                </option>
-              ))}
-            </datalist>
-
             {showBulk ? (
               <div>
                 <div className="admin-grid">
                   <div className="field">
                     <label htmlFor="bulk-notice">Target Notice</label>
-                    <input
+                    <select
                       id="bulk-notice"
-                      list="notice-datalist"
-                      type="text"
-                      placeholder="Select or type a notice slug…"
                       value={rNoticeSlug}
                       onChange={(e) => setRNoticeSlug(e.target.value)}
-                    />
+                    >
+                      <option value="">— Select a notification —</option>
+                      {notices.map((n) => (
+                        <option key={n.slug} value={n.slug}>
+                          {n.card_title || n.slug}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div className="field field-full">
                     <label htmlFor="bulk-csv">
@@ -539,15 +534,19 @@ function AdminDashboardInner() {
                 <div className="admin-grid">
                   <div className="field">
                     <label htmlFor="r-notice">Notification *</label>
-                    <input
+                    <select
                       id="r-notice"
-                      list="notice-datalist"
-                      type="text"
                       required
-                      placeholder="Select or type a notice slug…"
                       value={rNoticeSlug}
                       onChange={(e) => setRNoticeSlug(e.target.value)}
-                    />
+                    >
+                      <option value="">— Select a notification —</option>
+                      {notices.map((n) => (
+                        <option key={n.slug} value={n.slug}>
+                          {n.card_title || n.slug}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div className="field">
                     <label htmlFor="r-roll">Roll No. *</label>
